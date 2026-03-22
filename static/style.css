@@ -1,0 +1,425 @@
+/* -- Reset & Base ----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f0f0f;
+  color: #e0e0e0;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* -- Navbar ----------------------------------------------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #181818;
+  border-bottom: 1px solid #282828;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { opacity: 0.8; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; }
+
+/* -- Container -------------------------------------------------------------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* -- Hero (landing page) ---------------------------------------------------- */
+.hero {
+  text-align: center;
+  padding: 4rem 0 3rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #aaa;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+/* -- Buttons ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+
+.btn-spotify { background: #1DB954; color: #fff; }
+.btn-primary { background: #4D96FF; color: #fff; }
+
+.spotify-icon { flex-shrink: 0; }
+
+/* -- Feature cards (landing page) ------------------------------------------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.feature-icon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+.feature-card h3 { margin-bottom: 0.5rem; }
+.feature-card p { color: #aaa; font-size: 0.95rem; }
+
+/* -- Dashboard header ------------------------------------------------------- */
+.dashboard-header {
+  text-align: center;
+  padding: 2rem 0 0.5rem;
+}
+
+.dashboard-header h1 { font-size: 2rem; }
+
+/* -- Week selector ---------------------------------------------------------- */
+.week-selector {
+  margin-bottom: 1.5rem;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.week-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #282828;
+  color: #e0e0e0;
+  font-size: 1.2rem;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.week-arrow:hover:not(.disabled) { background: #1DB954; color: #fff; }
+.week-arrow.disabled { opacity: 0.25; cursor: default; }
+
+.week-label-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.week-label {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.week-dropdown {
+  background: #282828;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.week-dropdown:focus { outline: none; border-color: #1DB954; }
+
+/* -- Mood grid -------------------------------------------------------------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* -- Mood card -------------------------------------------------------------- */
+.mood-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.15s;
+}
+
+.mood-card:hover { transform: translateY(-3px); }
+
+.mood-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mood-emoji { font-size: 2.25rem; }
+
+.mood-day { font-size: 1.1rem; font-weight: 600; }
+.mood-date { font-size: 0.85rem; color: #888; }
+
+.mood-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* -- Stats bars ------------------------------------------------------------- */
+.mood-stats { margin-bottom: 1rem; }
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  width: 60px;
+  font-size: 0.8rem;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.stat-value {
+  width: 35px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #bbb;
+}
+
+/* -- Track list ------------------------------------------------------------- */
+.track-count {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #222;
+}
+
+.track-item:last-child { border-bottom: none; }
+
+.track-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.track-name {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.78rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-time {
+  font-size: 0.78rem;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.no-data {
+  color: #666;
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+.mood-method {
+  font-size: 0.8rem;
+  color: #888;
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+/* -- Recent tracks section -------------------------------------------------- */
+.recent-tracks-section {
+  margin-top: 2.5rem;
+}
+
+.recent-tracks-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.recent-tracks-list {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.recent-track-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid #222;
+  transition: background 0.15s;
+}
+
+.recent-track-row:last-child { border-bottom: none; }
+.recent-track-row:hover { background: #242424; }
+
+.recent-track-num {
+  width: 24px;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.recent-track-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.recent-track-img-empty {
+  background: #333;
+}
+
+.recent-track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.recent-track-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-track-meta {
+  font-size: 0.8rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-track-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 0.1rem;
+}
+
+.recent-track-date {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.recent-track-time {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* -- API note --------------------------------------------------------------- */
+.api-note {
+  text-align: center;
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* -- Error page ------------------------------------------------------------- */
+.error-page {
+  text-align: center;
+  padding: 3rem 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.error-page h1 { font-size: 2rem; margin-bottom: 1rem; color: #FF6B6B; }
+.error-message { color: #aaa; font-size: 1.05rem; margin-bottom: 2rem; }
+
+.error-steps {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.error-steps h3 { margin-bottom: 0.75rem; }
+.error-steps ol { padding-left: 1.25rem; }
+.error-steps li { margin-bottom: 0.5rem; color: #ccc; }
+.error-steps a { color: #1DB954; text-decoration: underline; }
+
+/* -- Responsive ------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.75rem; }
+  .mood-grid { grid-template-columns: 1fr; }
+  .navbar { padding: 0.75rem 1rem; }
+}

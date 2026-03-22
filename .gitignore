@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.cache
+.cache-*
+.spotipy-cache-*
+*.db
+venv/
+.venv/

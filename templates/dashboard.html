@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Spotify Mood{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+  <h1>Hey {{ display_name }} 👋</h1>
+  <p class="subtitle">Here's how your week sounded.</p>
+</section>
+
+<section class="week-selector">
+  <div class="week-nav">
+    {# Newer week (← arrow): previous in list since list is most-recent-first #}
+    {% set found_prev = false %}
+    {% for w in weeks %}
+      {% if w[0] == selected_week and loop.index0 > 0 %}
+        <a href="{{ url_for('dashboard', week=weeks[loop.index0 - 1][0]) }}" class="week-arrow" title="Newer week">&larr;</a>
+        {% set found_prev = true %}
+      {% endif %}
+    {% endfor %}
+    {% if not found_prev %}
+      <span class="week-arrow disabled">&larr;</span>
+    {% endif %}
+
+    <div class="week-label-group">
+      <span class="week-label">{{ week_label }}</span>
+      {% if weeks|length > 1 %}
+      <select class="week-dropdown" onchange="if(this.value) window.location.href=this.value;">
+        {% for w in weeks %}
+          {% set ws = w[0] %}
+          {% set we = w[1] %}
+          <option value="{{ url_for('dashboard', week=ws) }}" {{ 'selected' if ws == selected_week }}>
+            {{ ws }} to {{ we }}
+          </option>
+        {% endfor %}
+      </select>
+      {% endif %}
+    </div>
+
+    {# Older week (→ arrow): next in list since list is most-recent-first #}
+    {% set found_next = false %}
+    {% for w in weeks %}
+      {% if w[0] == selected_week and loop.index0 < weeks|length - 1 %}
+        <a href="{{ url_for('dashboard', week=weeks[loop.index0 + 1][0]) }}" class="week-arrow" title="Older week">&rarr;</a>
+        {% set found_next = true %}
+      {% endif %}
+    {% endfor %}
+    {% if not found_next %}
+      <span class="week-arrow disabled">&rarr;</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="mood-grid">
+  {% for day in week_moods %}
+  <div class="mood-card" style="border-top: 5px solid {{ day.color }};">
+    <div class="mood-card-header">
+      <span class="mood-emoji">{{ day.emoji }}</span>
+      <div>
+        <h3 class="mood-day">{{ day.day_name }}</h3>
+        <span class="mood-date">{{ day.date }}</span>
+      </div>
+    </div>
+
+    <div class="mood-label" style="color: {{ day.color }};">
+      {{ day.mood_label }}
+    </div>
+
+    {% if day.track_count > 0 %}
+    {% if day.avg_valence is not none %}
+    <div class="mood-stats">
+      <div class="stat">
+        <span class="stat-label">Valence</span>
+        <div class="stat-bar">
+          <div class="stat-fill" style="width: {{ (day.avg_valence * 100)|round }}%; background: {{ day.color }};"></div>
+        </div>
+        <span class="stat-value">{{ day.avg_valence }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Energy</span>
+        <div class="stat-bar">
+          <div class="stat-fill" style="width: {{ (day.avg_energy * 100)|round }}%; background: {{ day.color }};"></div>
+        </div>
+        <span class="stat-value">{{ day.avg_energy }}</span>
+      </div>
+    </div>
+    {% else %}
+    <p class="mood-method">Based on {{ day.method }} analysis</p>
+    {% endif %}
+
+    <div class="track-list">
+      <p class="track-count">{{ day.track_count }} track{{ 's' if day.track_count != 1 }} played</p>
+      {% for track in day.tracks %}
+      <div class="track-item">
+        {% if track.image %}
+        <img src="{{ track.image }}" alt="Album art" class="track-img">
+        {% endif %}
+        <div class="track-info">
+          <span class="track-name">{{ track.name }}</span>
+          <span class="track-artist">{{ track.artists }}</span>
+        </div>
+        <span class="track-time">{{ track.played_at }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-data">No listening data for this day.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% if recent_tracks %}
+<section class="recent-tracks-section">
+  <h2 class="recent-tracks-title">🎵 Your Last {{ recent_tracks|length }} Tracks</h2>
+  <div class="recent-tracks-list">
+    {% for track in recent_tracks %}
+    <div class="recent-track-row">
+      <span class="recent-track-num">{{ loop.index }}</span>
+      {% if track.image %}
+      <img src="{{ track.image }}" alt="Album art" class="recent-track-img">
+      {% else %}
+      <div class="recent-track-img recent-track-img-empty"></div>
+      {% endif %}
+      <div class="recent-track-info">
+        <span class="recent-track-name">{{ track.name }}</span>
+        <span class="recent-track-meta">{{ track.artists }} · {{ track.album }}</span>
+      </div>
+      <div class="recent-track-when">
+        <span class="recent-track-date">{{ track.date }}</span>
+        <span class="recent-track-time">{{ track.played_at }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<p class="api-note">
+  Note: Spotify's API returns up to 50 recent tracks per visit.
+  History is saved locally — keep visiting to build up more weeks of data!
+</p>
+{% endblock %}
